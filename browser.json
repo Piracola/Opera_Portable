@@ -1,0 +1,62 @@
+{
+  "release": {
+    "tag_target": "opera_stable",
+    "tag": "v{opera_stable_version}",
+    "title": "Opera {opera_stable_version}",
+    "body": "自动构建的 Opera 便携版（x64 / ARM64），集成 Chrome++ 便携化增强组件。\n\n> 安装、更新与常见问题：https://piracola.github.io/ChromiumPortable/opera/\n\n## 版本\n- Opera 版本: {opera_stable_version}\n- Opera ARM64 版本: {opera_arm64_version}\n\n## 使用说明\n- 解压到任意目录，双击 `开始.bat` 在解压根目录生成 `Opera.lnk` 快捷方式。\n- 文件名带 `arm64` 的是 Windows on Arm 版本，其余为 x64 版本，两者不要混用。\n- 用户数据保存在与 `Opera` 文件夹同级的 `Data`、`Cache` 目录，随目录整体移动。\n- 更新时只覆盖 `Opera` 文件夹即可，`Data` 与 `Cache` 不受影响。\n\n## 文件校验\n| 文件 | 大小 | SHA256 |\n| --- | --- | --- |\n| `{opera_stable_archive}` | {opera_stable_size} | `{opera_stable_sha256}` |\n| `{opera_arm64_archive}` | {opera_arm64_size} | `{opera_arm64_sha256}` |\n\n## 构建信息\n- 构建时间: {date}\n- Chrome++ 版本: {chrome_plus_version}\n- 构建记录: {run_url}\n- 上游离线包目录: https://ftp.opera.com/pub/opera/desktop/\n"
+  },
+  "targets": {
+    "opera_stable": {
+      "name": "Opera",
+      "display_name": "Opera",
+      "output_dir": "Opera",
+      "architecture": "x64",
+      "env_prefix": "OPERA_STABLE",
+      "provider": {
+        "type": "page_regex",
+        "url": "https://ftp.opera.com/pub/opera/desktop/",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+\\.\\d+)/",
+        "package_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_x64.exe",
+        "sha256_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_x64.exe.sha256sum"
+      },
+      "layout": "auto",
+      "inject_target": "opera_elf.dll",
+      "chrome_plus_dir": "chrome++",
+      "ini_location": "app_root",
+      "version_dll_location": "app_root",
+      "start_script": "开始.bat",
+      "archive_name": "Opera_Portable_x64_{version}_{date}.7z",
+      "release": {
+        "asset_match": "^Opera_Portable_x64_[0-9]+\\.",
+        "asset_match_mode": "regex",
+        "version_pattern": "Opera\\s*版本[:：]\\s*(\\d+\\.\\d+\\.\\d+\\.\\d+)"
+      }
+    },
+    "opera_arm64": {
+      "name": "Opera",
+      "display_name": "Opera ARM64",
+      "output_dir": "Opera",
+      "architecture": "arm64",
+      "env_prefix": "OPERA_ARM64",
+      "provider": {
+        "type": "page_regex",
+        "url": "https://ftp.opera.com/pub/opera/desktop/",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+\\.\\d+)/",
+        "package_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_arm64.exe",
+        "sha256_url_template": "https://ftp.opera.com/pub/opera/desktop/{version}/win/Opera_{version}_Setup_arm64.exe.sha256sum"
+      },
+      "layout": "auto",
+      "inject_target": "opera_elf.dll",
+      "chrome_plus_dir": "chrome++",
+      "ini_location": "app_root",
+      "version_dll_location": "app_root",
+      "start_script": "开始.bat",
+      "archive_name": "Opera_Portable_arm64_{version}_{date}.7z",
+      "release": {
+        "asset_match": "^Opera_Portable_arm64_[0-9]+\\.",
+        "asset_match_mode": "regex",
+        "version_pattern": "Opera ARM64\\s*版本[:：]\\s*(\\d+\\.\\d+\\.\\d+\\.\\d+)"
+      }
+    }
+  }
+}
